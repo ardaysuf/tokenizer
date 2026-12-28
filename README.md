@@ -42,3 +42,7 @@ On Linux and macOS, use `:` instead of `;` in the class path.
 
 - Each distinct lexeme is listed once, without its position in the file.
 - Comment markers inside string literals are treated as comments.
+
+## License
+
+Released under the [MIT License](LICENSE).
