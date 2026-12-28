@@ -56,6 +56,8 @@ class Table {
 
 public class Tokenizer {
 
+    private static final String DEFAULT_DB_URL = "jdbc:sqlserver://localhost\\SQLEXPRESS;database=JavaKeywords;encrypt=true;trustServerCertificate=true;integratedSecurity=true;";
+
     private enum State {
         START,
         IN_IDENTIFIER,
@@ -198,7 +200,7 @@ public class Tokenizer {
 
     List<String> get_from_sql(String sql_query) {
         List<String> keys = new ArrayList<>();
-        String url = "jdbc:sqlserver://DESKTOP-897CFOQ\\SQLEXPRESS;" + "database=JavaKeywords;" + "encrypt=true;" + "trustServerCertificate=true;" + "integratedSecurity=true;";
+        String url = System.getenv().getOrDefault("TOKENIZER_DB_URL", DEFAULT_DB_URL);
 
         ResultSet resultSet;
 
@@ -356,8 +358,11 @@ public class Tokenizer {
     }
 
     public static void main(String[] args) {
-        String path_name = "C:\\Users\\yusuf\\OneDrive\\Desktop\\Yazılım\\Java\\örnek_kod.txt";
-        File file = new File(path_name);
+        if (args.length != 1) {
+            System.err.println("Usage: java org.example.Tokenizer <source-file>");
+            return;
+        }
+        File file = new File(args[0]);
         Tokenizer t = new Tokenizer();
         String code = t.code(file);
 
